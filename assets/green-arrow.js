@@ -1,30 +1,385 @@
 (function () {
   const LANG_KEY = 'ga_lang';
+  const DATA = window.GA_SITE_DATA || {};
+  const PRODUCTS = Array.isArray(DATA.products) ? DATA.products : [];
+  const MANAGEMENT = Array.isArray(DATA.management) ? DATA.management : [];
+  const CONTACT = DATA.contact || {};
+
+  const CHEVRON_SVG =
+    '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">' +
+    '<path d="M6 6L20 24L6 42H15L29 24L15 6H6Z" fill="currentColor" opacity="0.55"/>' +
+    '<path d="M18 6L34 24L18 42H28L44 24L28 6H18Z" fill="currentColor"/>' +
+    '</svg>';
+
+  let activeActivity = '';
 
   function getStoredLang() {
     const saved = localStorage.getItem(LANG_KEY);
     return saved === 'en' ? 'en' : 'ar';
   }
 
+  function isArabic() {
+    return document.documentElement.lang !== 'en';
+  }
+
+  /* {ar, en} value for the active language, falling back to the other one. */
+  function pick(value) {
+    if (value == null) return '';
+    if (typeof value === 'string') return value;
+    const primary = isArabic() ? value.ar : value.en;
+    const secondary = isArabic() ? value.en : value.ar;
+    return (primary || secondary || '').trim();
+  }
+
+  function t(ar, en) {
+    return isArabic() ? ar : en;
+  }
+
   function applyLanguage(lang) {
-    const isAr = lang === 'ar';
+    const ar = lang === 'ar';
     document.documentElement.lang = lang;
-    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
     localStorage.setItem(LANG_KEY, lang);
 
     document.querySelectorAll('[data-ar][data-en]').forEach((el) => {
-      el.textContent = isAr ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+      el.textContent = ar ? el.getAttribute('data-ar') : el.getAttribute('data-en');
     });
 
     document.querySelectorAll('[data-ar-placeholder][data-en-placeholder]').forEach((el) => {
-      el.setAttribute('placeholder', isAr ? el.getAttribute('data-ar-placeholder') : el.getAttribute('data-en-placeholder'));
+      el.setAttribute('placeholder', ar ? el.getAttribute('data-ar-placeholder') : el.getAttribute('data-en-placeholder'));
     });
+
+    document.querySelectorAll('[data-ar-alt][data-en-alt]').forEach((el) => {
+      el.setAttribute('alt', ar ? el.getAttribute('data-ar-alt') : el.getAttribute('data-en-alt'));
+    });
+
+    document.querySelectorAll('[data-ar-aria][data-en-aria]').forEach((el) => {
+      el.setAttribute('aria-label', ar ? el.getAttribute('data-ar-aria') : el.getAttribute('data-en-aria'));
+    });
+
+    const root = document.documentElement;
+    const title = ar ? root.getAttribute('data-ar-title') : root.getAttribute('data-en-title');
+    if (title) document.title = title;
+    const desc = ar ? root.getAttribute('data-ar-desc') : root.getAttribute('data-en-desc');
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (desc && metaDesc) metaDesc.setAttribute('content', desc);
 
     const langBtn = document.getElementById('ga-lang-toggle');
     if (langBtn) {
-      langBtn.textContent = isAr ? 'EN' : 'العربية';
-      langBtn.setAttribute('aria-label', isAr ? 'Switch to English' : 'التبديل إلى العربية');
+      langBtn.textContent = ar ? 'EN' : 'العربية';
+      langBtn.setAttribute('aria-label', ar ? 'Switch to English' : 'التبديل إلى العربية');
     }
+
+    renderProducts();
+    renderManagement();
+    renderContactFallbackButtons();
+  }
+
+  /* ---------------------------------------------------------------- products */
+
+  function renderProductFilters() {
+    const box = document.getElementById('ga-product-filters');
+    if (!box) return;
+    box.innerHTML = '';
+
+    const activities = [];
+    PRODUCTS.forEach((p) => {
+      const slug = p.activitySlug || p.slug;
+      if (!slug || activities.some((a) => a.slug === slug)) return;
+      activities.push({ slug: slug, label: pick(p.activity) });
+    });
+
+    if (!activities.length) return;
+
+    const addChip = (label, value) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ga-filter-btn' + (activeActivity === value ? ' is-active' : '');
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        activeActivity = value;
+        renderProducts();
+      });
+      box.appendChild(btn);
+    };
+
+    addChip(t('الكل', 'All'), '');
+    activities.forEach((a) => addChip(a.label || a.slug, a.slug));
+  }
+
+  function productCard(product) {
+    const card = document.createElement('article');
+    card.className = 'ga-product-card';
+
+    const visual = document.createElement('div');
+    visual.className = 'ga-product-visual';
+
+    const fallback = document.createElement('span');
+    fallback.className = 'ga-product-fallback';
+    fallback.setAttribute('aria-hidden', 'true');
+    fallback.innerHTML = CHEVRON_SVG;
+    visual.appendChild(fallback);
+
+    const image = product.image;
+    if (image) {
+      const img = document.createElement('img');
+      img.src = image;
+      img.loading = 'lazy';
+      img.alt = pick(product.name);
+      img.addEventListener('error', () => img.classList.add('is-missing'));
+      visual.appendChild(img);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'ga-product-body';
+
+    const activityLabel = pick(product.activity);
+    if (activityLabel) {
+      const kicker = document.createElement('div');
+      kicker.className = 'ga-product-activity';
+      kicker.textContent = activityLabel;
+      body.appendChild(kicker);
+    }
+
+    const name = document.createElement('h3');
+    name.className = 'ga-product-name';
+    name.textContent = pick(product.name);
+    body.appendChild(name);
+
+    const desc = pick(product.desc);
+    if (desc) {
+      const p = document.createElement('p');
+      p.className = 'ga-product-desc';
+      p.textContent = desc;
+      body.appendChild(p);
+    }
+
+    const season = pick(product.season);
+    if (season) {
+      const chip = document.createElement('span');
+      chip.className = 'ga-product-season';
+      chip.textContent = t('الموسم: ', 'Season: ') + season;
+      body.appendChild(chip);
+    }
+
+    card.appendChild(visual);
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('ga-products-grid');
+    if (!grid) return;
+    renderProductFilters();
+
+    const list = activeActivity
+      ? PRODUCTS.filter((p) => (p.activitySlug || p.slug) === activeActivity)
+      : PRODUCTS;
+
+    grid.innerHTML = '';
+    const empty = document.getElementById('ga-products-empty');
+    if (!list.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    list.forEach((p) => grid.appendChild(productCard(p)));
+  }
+
+  /* -------------------------------------------------------------- management */
+
+  function renderManagement() {
+    const section = document.getElementById('management');
+    const grid = document.getElementById('ga-management-grid');
+    const navLink = document.querySelector('#ga-nav a[href="#management"]');
+    if (!section || !grid) return;
+
+    grid.innerHTML = '';
+    if (!MANAGEMENT.length) {
+      section.hidden = true;
+      if (navLink) navLink.hidden = true;
+      return;
+    }
+
+    section.hidden = false;
+    if (navLink) navLink.hidden = false;
+
+    MANAGEMENT.forEach((member, index) => {
+      const card = document.createElement('article');
+      card.className = 'ga-leader-card';
+
+      const photo = document.createElement('div');
+      photo.className = 'ga-leader-photo';
+      if (member.photo) {
+        const img = document.createElement('img');
+        img.src = member.photo;
+        img.alt = pick(member.name);
+        img.loading = 'lazy';
+        photo.appendChild(img);
+      } else {
+        const initials = document.createElement('span');
+        initials.className = 'ga-leader-initials';
+        initials.setAttribute('aria-hidden', 'true');
+        initials.textContent = String(index + 1).padStart(2, '0');
+        photo.appendChild(initials);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'ga-leader-body';
+
+      const role = pick(member.role);
+      if (role) {
+        const roleEl = document.createElement('div');
+        roleEl.className = 'ga-leader-role';
+        roleEl.textContent = role;
+        body.appendChild(roleEl);
+      }
+
+      const name = document.createElement('h3');
+      name.className = 'ga-leader-name';
+      name.textContent = pick(member.name);
+      body.appendChild(name);
+
+      const bio = pick(member.bio);
+      if (bio) {
+        const p = document.createElement('p');
+        p.className = 'ga-leader-bio';
+        p.textContent = bio;
+        body.appendChild(p);
+      }
+
+      card.appendChild(photo);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  /* ------------------------------------------------------------ contact form */
+
+  function contactLinks() {
+    const links = [];
+    if (CONTACT.whatsapp) {
+      const digits = String(CONTACT.whatsapp).replace(/[^\d]/g, '');
+      if (digits) {
+        links.push({
+          href: 'https://wa.me/' + digits,
+          label: t('تواصل عبر واتساب', 'Message us on WhatsApp'),
+          kind: 'whatsapp'
+        });
+      }
+    }
+    if (CONTACT.email) {
+      links.push({
+        href: 'mailto:' + CONTACT.email,
+        label: CONTACT.email,
+        kind: 'email'
+      });
+    }
+    return links;
+  }
+
+  function renderContactFallbackButtons() {
+    const box = document.getElementById('ga-form-fallback-actions');
+    if (!box) return;
+    box.innerHTML = '';
+    contactLinks().forEach((link) => {
+      const a = document.createElement('a');
+      a.className = 'ga-fallback-btn ga-fallback-btn--' + link.kind;
+      a.href = link.href;
+      a.textContent = link.label;
+      if (link.kind === 'whatsapp') {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      box.appendChild(a);
+    });
+  }
+
+  function showContactFallback() {
+    const fallback = document.getElementById('ga-form-fallback');
+    if (!fallback) return;
+    renderContactFallbackButtons();
+    fallback.hidden = false;
+  }
+
+  function hideContactFallback() {
+    const fallback = document.getElementById('ga-form-fallback');
+    if (fallback) fallback.hidden = true;
+  }
+
+  function initContactForm() {
+    const form = document.getElementById('ga-contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('ga-form-status');
+      const btn = form.querySelector('button[type="submit"]');
+      if (status) {
+        status.className = '';
+        status.textContent = '';
+      }
+      hideContactFallback();
+      if (btn) btn.disabled = true;
+
+      const payload = {
+        full_name: form.full_name.value.trim(),
+        email: form.email.value.trim(),
+        phone: form.phone.value.trim(),
+        branch_code: form.branch_code.value,
+        activity_slug: form.activity_slug.value,
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim(),
+        lang: document.documentElement.lang
+      };
+
+      try {
+        const res = await fetch('../api/contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (parseError) {
+          data = null;
+        }
+
+        if (res.ok && data && data.ok) {
+          if (status) {
+            status.className = 'ga-alert ga-alert-success';
+            status.textContent = t(
+              'تم استلام رسالتك بنجاح. سيتواصل معك فريقنا قريباً.',
+              'Your message has been received. Our team will contact you shortly.'
+            );
+          }
+          form.reset();
+          return;
+        }
+
+        if (status) {
+          status.className = 'ga-alert ga-alert-error';
+          status.textContent = t(
+            'تعذّر إرسال الرسالة الآن. يمكنك التواصل معنا مباشرة من الخيارات أدناه.',
+            'The message could not be sent right now. You can reach us directly using the options below.'
+          );
+        }
+        showContactFallback();
+      } catch (err) {
+        if (status) {
+          status.className = 'ga-alert ga-alert-error';
+          status.textContent = t(
+            'تعذّر الوصول إلى نظام استلام الرسائل حالياً. يمكنك التواصل معنا مباشرة من الخيارات أدناه.',
+            'The message service is not reachable right now. You can reach us directly using the options below.'
+          );
+        }
+        showContactFallback();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -42,55 +397,11 @@
     const nav = document.getElementById('ga-nav');
     if (menuBtn && nav) {
       menuBtn.addEventListener('click', () => {
-        nav.classList.toggle('is-open');
+        const open = nav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     }
 
-    const contactForm = document.getElementById('ga-contact-form');
-    if (contactForm) {
-      contactForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const status = document.getElementById('ga-form-status');
-        const isAr = document.documentElement.lang === 'ar';
-        const btn = contactForm.querySelector('button[type="submit"]');
-        btn.disabled = true;
-
-        const payload = {
-          full_name: contactForm.full_name.value.trim(),
-          email: contactForm.email.value.trim(),
-          phone: contactForm.phone.value.trim(),
-          branch_code: contactForm.branch_code.value,
-          activity_slug: contactForm.activity_slug.value,
-          subject: contactForm.subject.value.trim(),
-          message: contactForm.message.value.trim(),
-          lang: document.documentElement.lang
-        };
-
-        try {
-          const res = await fetch('../api/contact.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (res.ok && data.ok) {
-            status.className = 'ga-alert ga-alert-success';
-            status.textContent = isAr
-              ? 'تم استلام رسالتك بنجاح. سيتواصل معك فريقنا قريباً.'
-              : 'Your message has been received. Our team will contact you shortly.';
-            contactForm.reset();
-          } else {
-            throw new Error(data.error || 'Request failed');
-          }
-        } catch (err) {
-          status.className = 'ga-alert ga-alert-error';
-          status.textContent = isAr
-            ? 'تعذّر إرسال الرسالة حالياً. تأكد من تشغيل خادم PHP وقاعدة البيانات MySQL على الاستضافة.'
-            : 'Unable to send message right now. Please ensure PHP and MySQL are configured on your host.';
-        } finally {
-          btn.disabled = false;
-        }
-      });
-    }
+    initContactForm();
   });
 })();

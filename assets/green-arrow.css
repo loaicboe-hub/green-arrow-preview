@@ -472,7 +472,7 @@ html[lang="ar"] .ga-section-kicker {
 
 .ga-card-visual {
   aspect-ratio: 4 / 3;
-  background: var(--ga-surface-alt);
+  background: linear-gradient(135deg, #0d3b66 0%, #0a2540 48%, #00763a 100%);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -485,6 +485,7 @@ html[lang="ar"] .ga-section-kicker {
 .ga-card-visual img {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -499,13 +500,13 @@ html[lang="ar"] .ga-section-kicker {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   background: linear-gradient(180deg, rgba(17, 17, 17, 0.04) 40%, rgba(17, 17, 17, 0.52) 100%);
 }
 
 .ga-card-index {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   font-family: var(--ga-font-en-serif);
   font-size: 1.85rem;
   font-weight: 700;
@@ -515,7 +516,7 @@ html[lang="ar"] .ga-section-kicker {
 
 .ga-card-tag {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -771,7 +772,7 @@ html[lang="ar"] .ga-leader-role {
 
 .ga-footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr;
   gap: 2.5rem;
   padding-bottom: 3rem;
   border-bottom: 1px solid var(--ga-border-dark);
@@ -818,6 +819,221 @@ html[lang="ar"] .ga-footer h4 {
   padding-top: 1.5rem;
   font-size: 0.82rem;
   color: var(--ga-text-light-muted);
+}
+
+/* ==========================================================================
+   PRODUCTS, EMPTY-STATE AND FALLBACKS (added with the products section)
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Designed panel shown behind an activity photo, and alone if the photo
+   is missing (the <img> is hidden by .is-missing). */
+.ga-card-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.ga-card-fallback svg {
+  width: 84px;
+  height: 84px;
+}
+
+.ga-card-visual img.is-missing {
+  display: none;
+}
+
+/* Products */
+.ga-product-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.ga-filter-btn {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--ga-border);
+  background: #ffffff;
+  color: #0d3b66;
+  cursor: pointer;
+  transition: background var(--ga-transition), color var(--ga-transition), border-color var(--ga-transition);
+}
+
+.ga-filter-btn:hover {
+  border-color: var(--ga-accent);
+  color: var(--ga-accent);
+}
+
+.ga-filter-btn.is-active {
+  background: var(--ga-surface-dark);
+  border-color: var(--ga-surface-dark);
+  color: #ffffff;
+}
+
+.ga-product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-border);
+  transition: border-color var(--ga-transition), transform var(--ga-transition);
+}
+
+.ga-product-card:hover {
+  border-color: var(--ga-text);
+  transform: translateY(-2px);
+}
+
+.ga-product-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0d3b66 0%, #0a2540 48%, #00763a 100%);
+  border-bottom: 1px solid var(--ga-border);
+}
+
+.ga-product-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.ga-product-visual img.is-missing {
+  display: none;
+}
+
+.ga-product-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.ga-product-fallback svg {
+  width: 62px;
+  height: 62px;
+}
+
+.ga-product-body {
+  padding: 1.1rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.ga-product-activity {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ga-accent);
+}
+
+html[lang="ar"] .ga-product-activity {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.82rem;
+}
+
+.ga-product-name {
+  font-family: var(--ga-font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: #0d3b66;
+}
+
+.ga-product-desc {
+  font-size: 0.9rem;
+  color: var(--ga-text-muted);
+  margin: 0;
+}
+
+.ga-product-season {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ga-accent);
+  background: var(--ga-accent-soft);
+  border: 1px solid #bbf7d0;
+  padding: 0.25rem 0.55rem;
+}
+
+.ga-products-empty {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--ga-text-muted);
+  border: 1px dashed var(--ga-border);
+}
+
+/* Contact-form fallback when the PHP endpoint is unavailable */
+.ga-form-fallback {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.ga-form-fallback p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #9a3412;
+}
+
+.ga-form-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.ga-fallback-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #0a2540;
+  color: #0a2540;
+  background: #ffffff;
+  transition: background var(--ga-transition), color var(--ga-transition);
+}
+
+.ga-fallback-btn:hover {
+  background: #0a2540;
+  color: #ffffff;
+}
+
+.ga-fallback-btn--whatsapp {
+  border-color: #128c7e;
+  color: #128c7e;
+}
+
+.ga-fallback-btn--whatsapp:hover {
+  background: #128c7e;
+  color: #ffffff;
 }
 
 /* Mobile Responsive */
