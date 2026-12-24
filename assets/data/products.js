@@ -60,7 +60,11 @@ window.GA_SITE_DATA = {
         en: 'Supplied from the company agricultural projects according to harvest season and market demand. Contact us for availability and volumes.'
       },
       season: { ar: '', en: '' },
-      image: 'assets/images/products/potatoes.jpg'
+      image: 'assets/images/products/potatoes.jpg',
+      imageAlt: {
+        ar: 'بطاطس طازجة محصودة مكوّمة معاً',
+        en: 'Freshly harvested potatoes piled together'
+      }
     },
     {
       slug: 'frozen-beef-cuts',
@@ -76,7 +80,11 @@ window.GA_SITE_DATA = {
         en: 'Frozen cut meat prepared to food-safety standards, kept on a full cold chain through to shipment.'
       },
       season: { ar: '', en: '' },
-      image: 'assets/images/products/frozen-cut-meat.jpg'
+      image: 'assets/images/products/frozen-cut-meat.jpg',
+      imageAlt: {
+        ar: 'شرائح لحم بقري مقطعة موضوعة على الثلج',
+        en: 'Sliced beef laid on crushed ice'
+      }
     },
     {
       slug: 'sudanese-cotton',
