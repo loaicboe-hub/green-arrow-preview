@@ -1,26 +1,43 @@
 # Photo credits — Green Arrow website
 
-All photographs in `public/assets/images/` that are listed below come from Pexels
-and are used under the **Pexels License** (https://www.pexels.com/license/):
-free for commercial use, modification allowed, attribution not required.
-They are credited here so the client can trace every image.
+Photographs in `public/assets/images/` come from two sources. Each image was
+opened on its own source page and its licence checked before it was used.
+
+## Wikimedia Commons — attribution required
+
+These are under Creative Commons Attribution (CC BY) or
+Attribution-ShareAlike (CC BY-SA). The credit line stays with the image.
+
+| File | Subject | Author | Licence | Source page |
+| --- | --- | --- | --- | --- |
+| `hero.jpg` | Nile farmland near Khartoum: palm groves, fields and cattle on the river bank | David Stanley | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Nile_Farmland_(8651153578).jpg |
+| `agriculture.jpg` | Sudanese farmer pouring harvested grain through his hands after the harvest | MOHAMEDOSMAN27 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:مرحلة_مابعد_الحصاد.jpg |
+| `initiative.jpg` | Sudanese farmer inspecting an irrigated field in Dongola | Hosam Badraldin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sudanese_farmer_inspecting_irrigated_field_Dongola.jpg |
+| `meat-export.jpg` | Livestock market in Kosti, Sudan | Taherdawood2026 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:سوق_المواشي_كوستي.jpg |
+| `cotton-export.jpg` | Cotton bales at the cotton market in Wad Medani, Sudan | Bertramz | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Wad_Medani_cotton_market.jpg |
+| `commercial-consulting.jpg` | Khartoum seen across the Nile from Tuti Island | محسن الفكي (Mohsen El Faki) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:الخرطوم-جزيرة_توتي.jpg |
+
+Credit line to use if the site ever shows photo credits:
+"Photos: David Stanley (CC BY 2.0); MOHAMEDOSMAN27, Hosam Badraldin, Taherdawood2026 (CC BY-SA 4.0); Bertramz (CC BY 3.0); محسن الفكي (CC BY-SA 3.0) — via Wikimedia Commons."
+
+## Pexels — attribution not required
+
+Used under the Pexels License (https://www.pexels.com/license/): free for
+commercial use, modification allowed. Credited so the client can trace them.
 
 | File | Subject | Photographer | Source page |
 | --- | --- | --- | --- |
-| `agriculture.jpg` | Farmers harvesting and bagging potatoes in a field | enes çimen | https://www.pexels.com/photo/8369485/ |
-| `meat-export.jpg` | Butcher cutting fresh beef in a meat processing room | Nico Becker | https://www.pexels.com/photo/41279939/ |
-| `cotton-export.jpg` | Cotton field in bloom | Mark Stebnicki | https://www.pexels.com/photo/13924870/ |
 | `solar-desalination.jpg` | Floating solar array on a water reservoir | Mehedi Hasan | https://www.pexels.com/photo/41144015/ |
 | `frozen-produce.jpg` | Frozen mixed vegetables (carrot, peas, sweetcorn) | Tohid Hashemkhani | https://www.pexels.com/photo/5870328/ |
 | `poultry-feed.jpg` | Broiler chicks around a feeder on a poultry farm | raja j | https://www.pexels.com/photo/17064389/ |
-| `commercial-consulting.jpg` | Business meeting seen from behind the chair | Werner Pfennig | https://www.pexels.com/photo/6949526/ |
-| `initiative.jpg` | Trainees in a vocational welding workshop | Samweld TV | https://www.pexels.com/photo/12965141/ |
 
-Each image was checked on its Pexels page: it is marked "Free Stock Photo"
-(not Pexels+), and the licence above applies to it.
+## Notes
 
-## Not covered by this file
-
-`hero.jpg` was already in the repository before this change and is not covered by
-this record. Its source and licence are not documented in the project; replace or
-document it before launch.
+- Every photo on the site that shows people was taken in Sudan: the
+  agriculture, initiative and meat-export cards. No card shows people from
+  another country.
+- `commercial-consulting.jpg` and `cotton-export.jpg` have no people in frame.
+  No licensed photo of a Sudanese business meeting, office or training room was
+  found, so these two cards use a real Sudanese scene of the activity instead of
+  people from elsewhere.
+- `hero.jpg` is a real photograph, not a render.
