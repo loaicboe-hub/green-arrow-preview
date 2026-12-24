@@ -313,6 +313,10 @@
 
           <form id="ga-contact-form" class="ga-form">
             <div id="ga-form-status" role="status" aria-live="polite"></div>
+            <div class="ga-hp" aria-hidden="true">
+              <label for="website_url">Website</label>
+              <input id="website_url" name="website_url" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div id="ga-form-fallback" class="ga-form-fallback" hidden>
               <p data-ar="لم يتم إرسال النموذج. يمكنك التواصل معنا مباشرة من الخيارات التالية." data-en="The form was not sent. You can reach us directly using the options below.">لم يتم إرسال النموذج. يمكنك التواصل معنا مباشرة من الخيارات التالية.</p>
               <div id="ga-form-fallback-actions" class="ga-form-fallback-actions"></div>
@@ -364,6 +368,7 @@
               <textarea id="message" name="message" rows="4" required data-ar-placeholder="اكتب تفاصيل استفسارك هنا..." data-en-placeholder="Write your inquiry details here..." placeholder="اكتب تفاصيل استفسارك هنا..."></textarea>
             </div>
             <button type="submit" class="ga-btn ga-btn-primary" data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</button>
+            <p class="ga-form-privacy" data-ar="نستخدم بياناتك (الاسم، البريد الإلكتروني، الهاتف، والرسالة) للرد على استفسارك فقط، ولا نشاركها مع أي طرف آخر. لطلب حذف بياناتك راسلنا على البريد الموضح أعلاه." data-en="We use your details (name, email, phone and message) only to reply to your inquiry and do not share them with anyone else. To ask us to delete your details, email the address shown above.">نستخدم بياناتك (الاسم، البريد الإلكتروني، الهاتف، والرسالة) للرد على استفسارك فقط، ولا نشاركها مع أي طرف آخر. لطلب حذف بياناتك راسلنا على البريد الموضح أعلاه.</p>
           </form>
         </div>
       </div>
@@ -407,6 +412,20 @@
       </div>
     </div>
   </footer>
+
+  <div id="ga-product-modal" class="ga-modal" hidden>
+    <div class="ga-modal-backdrop" data-ga-close></div>
+    <div class="ga-modal-panel" role="dialog" aria-modal="true" aria-labelledby="ga-modal-title" aria-describedby="ga-modal-desc">
+      <button class="ga-modal-close" type="button" data-ga-close aria-label="إغلاق" data-ar-aria="إغلاق" data-en-aria="Close">×</button>
+      <div class="ga-modal-kicker" id="ga-modal-activity"></div>
+      <h2 id="ga-modal-title"></h2>
+      <p id="ga-modal-desc"></p>
+      <div id="ga-modal-season" class="ga-product-season" hidden></div>
+      <div style="margin-top: 1.5rem;">
+        <button id="ga-modal-quote" class="ga-btn ga-btn-primary" type="button" data-ar="اطلب عرض سعر" data-en="Request a quote">اطلب عرض سعر</button>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/data/products.js"></script>
   <script src="assets/green-arrow.js"></script>
