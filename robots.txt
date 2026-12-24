@@ -1,0 +1,10 @@
+# Green Arrow Multi-Activities Co. — robots.txt
+# TODO(server): replace the Sitemap host below with the live domain once the site is deployed.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /uploads/
+
+Sitemap: https://example.com/sitemap.xml
