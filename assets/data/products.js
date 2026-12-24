@@ -18,9 +18,9 @@
      * management: empty, so the leadership section and its nav link stay
        hidden until the client sends names, job titles and photos.
      * product season: every season is empty, so no season chip renders.
-     * product photos: products have no image of their own, so each card uses
-       the designed panel. Real packshots can be added per product (image
-       field, or through the admin upload).
+     * product photos: the six product cards use their own licensed photos
+       (public/assets/images/products/), separate from the activity photos.
+       Replace them with real packshots when the client supplies them.
    ========================================================================== */
 
 window.GA_SITE_DATA = {
@@ -60,7 +60,7 @@ window.GA_SITE_DATA = {
         en: 'Supplied from the company agricultural projects according to harvest season and market demand. Contact us for availability and volumes.'
       },
       season: { ar: '', en: '' },
-      image: ''
+      image: 'assets/images/products/potatoes.jpg'
     },
     {
       slug: 'frozen-beef-cuts',
@@ -76,7 +76,7 @@ window.GA_SITE_DATA = {
         en: 'Frozen cut meat prepared to food-safety standards, kept on a full cold chain through to shipment.'
       },
       season: { ar: '', en: '' },
-      image: ''
+      image: 'assets/images/products/frozen-cut-meat.jpg'
     },
     {
       slug: 'sudanese-cotton',
@@ -92,7 +92,7 @@ window.GA_SITE_DATA = {
         en: 'Sudanese cotton supplied to global textile markets. Contact us for grading, packaging and volume details.'
       },
       season: { ar: '', en: '' },
-      image: ''
+      image: 'assets/images/products/sudanese-cotton.jpg'
     },
     {
       slug: 'solar-desalination-units',
@@ -108,7 +108,7 @@ window.GA_SITE_DATA = {
         en: 'Solar-powered desalination plants for projects and communities; capacity is set per site and demand.'
       },
       season: { ar: '', en: '' },
-      image: ''
+      image: 'assets/images/products/solar-desalination.jpg'
     },
     {
       slug: 'frozen-fruits-vegetables',
@@ -124,7 +124,7 @@ window.GA_SITE_DATA = {
         en: 'Frozen mango, strawberry, cauliflower, broccoli and green peas. Contact us for pack sizes and volumes.'
       },
       season: { ar: '', en: '' },
-      image: ''
+      image: 'assets/images/products/frozen-fruit-vegetables.jpg'
     },
     {
       slug: 'poultry-feed',
@@ -140,7 +140,7 @@ window.GA_SITE_DATA = {
         en: 'Balanced poultry feed formulations for commercial farms. Contact us for specifications and volumes.'
       },
       season: { ar: '', en: '' },
-      image: ''
+      image: 'assets/images/products/poultry-feed.jpg'
     }
   ]
 };
