@@ -41,3 +41,21 @@ commercial use, modification allowed. Credited so the client can trace them.
   found, so these two cards use a real Sudanese scene of the activity instead of
   people from elsewhere.
 - `hero.jpg` is a real photograph, not a render.
+
+## Product cards — Wikimedia Commons
+
+These six photographs sit on the product cards and are deliberately different
+from the activity photographs above. Same licence rule: the credit line stays
+with the image.
+
+| File | Subject | Author | Licence | Source page |
+| --- | --- | --- | --- | --- |
+| `products/potatoes.jpg` | Irish potato market in Kabale, Uganda (no people in frame) | B722N | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kabale_Irish_Potato_Market_in_Western_Uganda_05.jpg |
+| `products/frozen-cut-meat.jpg` | Frozen beef shoulder | Fumikas Sagisavas | CC0 | https://commons.wikimedia.org/wiki/File:Frozen_beef_shoulder.jpg |
+| `products/sudanese-cotton.jpg` | Cotton boll nearly ready for harvest | Michael Bass-Deschenes | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cotton_boll_nearly_ready_for_harvest.jpg |
+| `products/solar-desalination.jpg` | Ground-mounted solar panels | Grendelkhan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Ground_mounted_solar_panels.gk.jpg |
+| `products/frozen-fruit-vegetables.jpg` | Frozen green peas | Paul Wilkinson | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Frozen_Peas_(8042519481).jpg |
+| `products/poultry-feed.jpg` | Feed pellets in a bowl | GIZ Bush Control and Biomass Utilisation Project | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bush-based_animal_feed_pellets.jpg |
+
+Note: none of these six shows a person, so the "people in the photo are
+Sudanese" rule that applies to the activity cards does not come into play.
