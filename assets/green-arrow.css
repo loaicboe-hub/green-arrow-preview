@@ -902,7 +902,7 @@ html[lang="ar"] .ga-footer h4 {
 
 .ga-product-visual {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -1228,10 +1228,15 @@ html[lang="ar"] .ga-modal-kicker {
 
 .ga-hp {
   position: absolute !important;
-  left: -9999px !important;
   width: 1px;
   height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .ga-form-privacy {
