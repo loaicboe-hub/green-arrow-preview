@@ -168,7 +168,7 @@
       const img = document.createElement('img');
       img.src = image;
       img.loading = 'lazy';
-      img.alt = pick(product.name);
+      img.alt = pick(product.imageAlt) || pick(product.name);
       img.addEventListener('error', () => img.classList.add('is-missing'));
       visual.appendChild(img);
     }
