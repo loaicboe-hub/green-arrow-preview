@@ -50,8 +50,8 @@ with the image.
 
 | File | Subject | Author | Licence | Source page |
 | --- | --- | --- | --- | --- |
-| `products/potatoes.jpg` | Irish potato market in Kabale, Uganda (no people in frame) | B722N | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kabale_Irish_Potato_Market_in_Western_Uganda_05.jpg |
-| `products/frozen-cut-meat.jpg` | Frozen beef shoulder | Fumikas Sagisavas | CC0 | https://commons.wikimedia.org/wiki/File:Frozen_beef_shoulder.jpg |
+| `products/potatoes.jpg` | Freshly harvested potatoes filling the frame (no people) | Lewis Clarke | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Ashcott_,_Potatoes_-_geograph.org.uk_-_4199331.jpg |
+| `products/frozen-cut-meat.jpg` | Marbled beef, sliced, on crushed ice | helia ghaharian | Pexels License | https://www.pexels.com/photo/close-up-of-freshly-sliced-beef-on-ice-35834167/ |
 | `products/sudanese-cotton.jpg` | Cotton boll nearly ready for harvest | Michael Bass-Deschenes | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cotton_boll_nearly_ready_for_harvest.jpg |
 | `products/solar-desalination.jpg` | Ground-mounted solar panels | Grendelkhan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Ground_mounted_solar_panels.gk.jpg |
 | `products/frozen-fruit-vegetables.jpg` | Frozen green peas | Paul Wilkinson | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Frozen_Peas_(8042519481).jpg |
