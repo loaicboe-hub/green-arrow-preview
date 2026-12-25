@@ -1,5 +1,7 @@
 (function () {
-  const LANG_KEY = 'ga_lang';
+  /* v2 key: the old key was written on every load, so its value cannot tell an
+     explicit Arabic choice apart from the old Arabic default. */
+  const LANG_KEY = 'ga_lang_v2';
   const DATA = window.GA_SITE_DATA || {};
   let PRODUCTS = Array.isArray(DATA.products) ? DATA.products : [];
   const MANAGEMENT = Array.isArray(DATA.management) ? DATA.management : [];
@@ -19,9 +21,12 @@
   let activeActivity = '';
   let lastProductTrigger = null;
 
+  /* English is the default for a first visit. Only an explicit choice of
+     Arabic is remembered and restored. */
   function getStoredLang() {
-    const saved = localStorage.getItem(LANG_KEY);
-    return saved === 'en' ? 'en' : 'ar';
+    let saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+    return saved === 'ar' ? 'ar' : 'en';
   }
 
   function isArabic() {
